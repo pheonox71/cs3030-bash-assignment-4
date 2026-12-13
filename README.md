@@ -1,12 +1,28 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/L-jsNDNz)
-# Bash Week 4
+# Bash Data-Processing Script (getopts, sed, awk)
 
-Use the [notes](notes/README.md) folder to save all your work and notes from the lectures. 
+A Bash script that downloads a CSV file, cleans it up with `sed`, and splits it into files with `awk`. Made for **CS 3030 – Scripting Languages** at Weber State University (Fall 2024).
 
-Use the [hw](hw/README.md) folder for your homework assignment.
+## What it does
 
-## Your grep and regex notes
+`hw/hw3.sh` runs four steps:
 
-## Your sed notes
+1. **Options:** parses `-s` (sed script), `-a` (awk script) and `-f` (data file) with `getopts`, validates them, and prints usage on bad input.
+2. **Fetch:** creates a folder named for the current month and downloads the data file with `wget`. It logs the transfer and checks the exit status.
+3. **Clean (sed):** `hw/hw3.sed` rewrites dates from `dd/mm/yyyy` to `dd.mm.yyyy`. The original is kept as a `.bak` file.
+4. **Split (awk):** `hw/hw3.awk` reads the presidents CSV, groups the records by the century in which each president took office, writes `President1700.txt` through `President2000.txt`, and prints a count for each.
 
-## Your awk notes
+## Run it
+
+```bash
+./hw/hw3.sh -f presidents.csv -s hw/hw3.sed -a hw/hw3.awk
+```
+
+The data file was served from the course web server, so the download step only works inside the class environment. The sed and awk scripts also run on their own against any CSV of the same shape.
+
+## Also in this repo
+
+Class notes and small exercises on grep, regular expressions, sed and awk (the text files and `notes/`).
+
+## Tech
+
+Bash, sed, awk, wget
